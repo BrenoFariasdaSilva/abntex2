@@ -835,12 +835,16 @@ FUNCTION {format.volume.and.number}
  format.number
 }
 
-FUNCTION {format.volume.number.series}
-{ number empty$ volume empty$ and
-  { series empty$
+FUNCTION {format.series}
+{ series empty$
     { "" }
     {" (" series "series" bibinfo.check * ")" *}
-    if$}
+  if$
+}
+
+FUNCTION {format.volume.number.series}
+{ number empty$ volume empty$ and
+  'format.series
   { series empty$
     {""} %{ format.number.or.volume }
     { " ("  series "series" bibinfo.check * ", " *
@@ -1670,7 +1674,10 @@ FUNCTION {book}
   format.illustrated
   format.dimensions  new.sentence
   format.howpublished output  new.sentence
-  format.volume.number.series output new.sentence
+  number empty$
+    'format.series
+    'format.volume.number.series
+  if$ output new.sentence
   format.note output
   format.issn output %pode parecer curioso, mas revistas inteiras são tratadas como livro
   format.isbn output new.sentence
